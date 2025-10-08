@@ -2,12 +2,19 @@ module.exports = (sequelize, DataTypes) => {
     const Usuario = sequelize.define('Usuario', {
         nome: {
             type: DataTypes.STRING,
-            allowNull: false
+            allowNull: false,
+            validate: {
+                notEmpty: true,
+                len: [3, 50]
+            }
         },
         email: {
             type: DataTypes.STRING,
+            allowNull: false,
             unique: true,
-            allowNull: false
+            validate: {
+                isEmail: true
+            }
         }
     });
 
